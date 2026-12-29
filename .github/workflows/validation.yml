@@ -4,6 +4,11 @@ on:
   pull_request:
     branches: [main]
     types: [opened, reopened, synchronize, edited]
+  push:
+    branches:
+      - 'codex/**'
+      - 'dependabot/cargo/**'
+      - 'release-please--branches--main'
   workflow_dispatch:
   merge_group:
 
@@ -44,18 +49,22 @@ jobs:
         env:
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           GENERATED_RELEASE: >-
-            ${{ github.event_name == 'pull_request' &&
-                github.event.pull_request.user.id == github.event.repository.owner.id &&
-                github.event.pull_request.head.repo.id == github.event.repository.id &&
-                github.head_ref == 'release-please--branches--main' }}
+            ${{ (github.event_name == 'pull_request' &&
+                 github.event.pull_request.user.id == github.event.repository.owner.id &&
+                 github.event.pull_request.head.repo.id == github.event.repository.id &&
+                 github.head_ref == 'release-please--branches--main') ||
+                (github.event_name == 'push' &&
+                 github.event.sender.id == github.event.repository.owner.id &&
+                 github.ref == 'refs/heads/release-please--branches--main') }}
         shell: bash
         run: |
           output="$RUNNER_TEMP/power-applet-rpm"
           if [[ "$GENERATED_RELEASE" == true ]]; then
             export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory
             export GIT_CONFIG_VALUE_0="$GITHUB_WORKSPACE"
-            if git diff --quiet "$PR_BASE" HEAD -- scripts/release-only.py &&
-               python3 scripts/release-only.py "$PR_BASE" HEAD; then
+            base="${PR_BASE:-refs/remotes/origin/main}"
+            if git diff --quiet "$base" HEAD -- scripts/release-only.py &&
+               python3 scripts/release-only.py "$base" HEAD; then
               printf '%s\n' 'Version metadata only. Building the source RPM.'
               just srpm "$output"
               exit 0
