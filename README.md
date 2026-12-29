@@ -1,6 +1,9 @@
 # Niri Power for COSMIC
 
 A standalone fork of the COSMIC User Session applet for Cosmic Niri Session.
+Suspend appears in the menu with **Super + Shift + Escape** beside it. Log Out
+takes the first position in the bottom icon strip. Configure the actual
+shortcut in Niri.
 
 The fork is based on [COSMIC Applets epoch-1.12.0][upstream] and is licensed
 GPL-3.0-only.

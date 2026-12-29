@@ -23,7 +23,8 @@ Requires:       libwayland-client%{?_isa}
 Requires:       cosmic-osd
 
 %description
-Adds a Niri Power applet to the COSMIC panel.
+Adds a Niri Power applet to the COSMIC panel. The menu puts Suspend
+in the session rows and Log Out in the icon strip.
 
 %prep
 %autosetup -a 1
