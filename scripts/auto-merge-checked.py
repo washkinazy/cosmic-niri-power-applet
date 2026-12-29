@@ -15,7 +15,7 @@ def event_head(event):
     run = event["workflow_run"]
     if (
         run["name"] in {"Check COSMIC Niri Power Applet", "Auto-merge PR ready"}
-        and run["event"] == "pull_request"
+        and run["event"] in {"pull_request", "push"}
         and run["conclusion"] == "success"
         and (run["head_repository"] or {}).get("id") == event["repository"]["id"]
     ):

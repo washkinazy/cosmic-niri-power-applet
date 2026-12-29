@@ -19,3 +19,9 @@ existing panel configurations.
 Keep the source RPM self-contained and the binary RPM build offline. Release
 automation uses `RELEASE_PLEASE_TOKEN`; the shared session COPR uses
 `COPR_CONFIG`.
+
+Use `just install` and `just uninstall` for the current user’s development copy.
+
+RPM validation builds and tests the binary package for source changes. A
+verified version-only Release Please PR builds the source RPM and checks
+that release metadata agrees. COPR builds the published binary packages.

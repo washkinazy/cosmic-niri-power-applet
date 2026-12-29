@@ -200,8 +200,12 @@ impl cosmic::Application for Power {
     fn view(&self) -> Element<'_, Message> {
         self.core
             .applet
-            .icon_button(&self.icon_name)
-            .on_press_down(Message::TogglePopup)
+            .autosize_window(
+                self.core
+                    .applet
+                    .icon_button(&self.icon_name)
+                    .on_press(Message::TogglePopup),
+            )
             .into()
     }
 
@@ -230,21 +234,21 @@ impl cosmic::Application for Power {
                 .on_press(Message::Action(PowerAction::Lock)),
                 menu_button(
                     row![
-                        text_icon("system-log-out-symbolic", 24),
-                        text::body(fl!("log-out")),
+                        text_icon("system-suspend-symbolic", 24),
+                        text::body(fl!("suspend")),
                         space::horizontal().width(Length::Fill),
-                        text::body(fl!("log-out-shortcut")),
+                        text::body(fl!("suspend-shortcut")),
                     ]
                     .align_y(Alignment::Center)
                     .spacing(space_xxs)
                 )
-                .on_press(Message::Action(PowerAction::LogOut)),
+                .on_press(Message::Action(PowerAction::Suspend)),
             ];
 
             let power = row![
                 power_buttons(
-                    "system-suspend-symbolic",
-                    Message::Action(PowerAction::Suspend)
+                    "system-log-out-symbolic",
+                    Message::Action(PowerAction::LogOut)
                 ),
                 power_buttons(
                     "system-reboot-symbolic",
