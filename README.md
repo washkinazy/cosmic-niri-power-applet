@@ -8,6 +8,16 @@ shortcut in Niri.
 The fork is based on [COSMIC Applets epoch-1.12.0][upstream] and is licensed
 GPL-3.0-only.
 
+## Fedora RPM
+
+When the RPM is available for your Fedora release, enable the shared session
+COPR and install the fork.
+
+```sh
+sudo dnf copr enable washkinazy/cosmic-niri-session
+sudo dnf install cosmic-niri-power-applet
+```
+
 ## Build and install
 
 On Fedora, install the Rust and Wayland build tools.
