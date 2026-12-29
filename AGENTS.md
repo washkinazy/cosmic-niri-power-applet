@@ -19,3 +19,5 @@ existing panel configurations.
 Keep the source RPM self-contained and the binary RPM build offline. Release
 automation uses `RELEASE_PLEASE_TOKEN`; the shared session COPR uses
 `COPR_CONFIG`.
+
+Use `just install` and `just uninstall` for the current user’s development copy.

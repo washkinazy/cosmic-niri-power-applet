@@ -25,12 +25,12 @@ On Fedora, install the Rust and Wayland build tools.
 ```sh
 sudo dnf install cargo rust gcc libxkbcommon-devel wayland-devel desktop-file-utils just
 just check
-just build
-just install-user
+just install
 ```
 
 In COSMIC Settings, open the panel applet configuration and add **Niri Power**.
 Remove **User Session** from the panel if you want to use the fork in its place.
-Run `just uninstall-user` to remove a user installation.
+`just install` builds the applet and installs a development copy in your
+user directories. Run `just uninstall` to remove it.
 
 [upstream]: https://github.com/pop-os/cosmic-applets/tree/epoch-1.12.0/cosmic-applet-power
