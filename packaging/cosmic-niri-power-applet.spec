@@ -1,6 +1,6 @@
 Name:           cosmic-niri-power-applet
 # x-release-please-start-version
-Version:        0.2.0
+Version:        0.2.1
 # x-release-please-end
 Release:        1%{?dist}
 Summary:        Niri session power controls for the COSMIC panel
