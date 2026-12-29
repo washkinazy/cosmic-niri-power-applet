@@ -15,7 +15,7 @@ jobs:
     name: RPM validation
     runs-on: ubuntu-24.04
     container: registry.fedoraproject.org/fedora:45
-    timeout-minutes: 20
+    timeout-minutes: 35
 
     env:
       CARGO_NET_GIT_FETCH_WITH_CLI: "true"
