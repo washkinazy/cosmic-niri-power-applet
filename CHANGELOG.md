@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/washkinazy/cosmic-niri-power-applet/compare/v0.2.1...v0.2.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* **deps:** bump the cargo-routine group across 1 directory with 80 updates ([#2](https://github.com/washkinazy/cosmic-niri-power-applet/issues/2)) ([436b31c](https://github.com/washkinazy/cosmic-niri-power-applet/commit/436b31cf62d3a58806ce3075db49a711d9c4bb20))
+
 ## [0.2.1](https://github.com/washkinazy/cosmic-niri-power-applet/compare/v0.2.0...v0.2.1) (2026-12-29)
 
 
