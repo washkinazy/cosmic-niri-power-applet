@@ -1,0 +1,15 @@
+[Desktop Entry]
+Name=Niri Power
+Comment=Lock screen, log out, suspend, reboot, and shutdown
+Type=Application
+Exec=cosmic-niri-power-applet
+Terminal=false
+Categories=COSMIC;
+Keywords=COSMIC;Applet;User;Session;Lock;Log;Reboot;Shutdown;Suspend;
+Icon=dev.washkinazy.CosmicNiriPowerApplet-symbolic
+StartupNotify=true
+NoDisplay=true
+X-CosmicApplet=true
+X-CosmicShrinkable=true
+X-CosmicHoverPopup=Auto
+X-OverflowPriority=10

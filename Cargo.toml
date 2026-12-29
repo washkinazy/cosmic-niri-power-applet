@@ -1,0 +1,42 @@
+[package]
+name = "cosmic-niri-power-applet"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+
+[dependencies]
+cosmic-launch = { git = "https://github.com/pop-os/libcosmic", features = ["systemd", "tokio"] }
+i18n-embed-fl = "0.10"
+i18n-embed = { version = "0.16.0", features = [
+    "fluent-system",
+    "desktop-requester",
+] }
+libcosmic = { git = "https://github.com/pop-os/libcosmic", default-features = false, features = [
+    "applet",
+    "applet-token",
+    "dbus-config",
+    "multi-window",
+    "tokio",
+    "wayland",
+    "winit",
+] }
+cosmic-login1-zbus = { git = "https://github.com/pop-os/dbus-settings-bindings" }
+rust-embed = "8.11.0"
+rustix = { version = "1.1", features = ["fs", "process"] }
+tokio = { version = "1.49.0", features = ["full"] }
+tracing-log = "0.2.0"
+tracing-subscriber = { version = "0.3.22", features = ["env-filter"] }
+tracing = "0.1"
+zbus = { version = "6.2.1", default-features = false, features = ["tokio"] }
+
+[profile.release]
+opt-level = 3
+panic = "abort"
+lto = "thin"
+
+[patch."https://github.com/smithay/client-toolkit.git"]
+sctk = { package = "smithay-client-toolkit", version = "0.20.0" }
+
+[patch."https://github.com/pop-os/cosmic-protocols"]
+cosmic-protocols = { git = "https://github.com/pop-os/cosmic-protocols//", rev = "c0cff4d" }
+cosmic-client-toolkit = { git = "https://github.com/pop-os/cosmic-protocols//", rev = "c0cff4d" }

@@ -1,0 +1,40 @@
+name: Check COSMIC Niri Power Applet
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+  workflow_dispatch:
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  rpm:
+    name: RPM validation
+    runs-on: ubuntu-24.04
+    container: registry.fedoraproject.org/fedora:45
+    timeout-minutes: 20
+
+    env:
+      CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+
+    steps:
+      - name: Install RPM build tools
+        run: dnf install -y git just nodejs npm rpm-build desktop-file-utils python3 tar gzip zstd rust cargo gcc redhat-rpm-config libxkbcommon-devel wayland-devel
+
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Verify package versions agree
+        run: |
+          python3 scripts/version.py check
+          npm install --prefix "$RUNNER_TEMP/release-tools" --ignore-scripts --no-audit --no-fund release-please@17.6.0 ajv@8.17.1
+          NODE_PATH="$RUNNER_TEMP/release-tools/node_modules" node scripts/test-release.cjs
+
+      - name: Build and validate binary and source RPMs
+        run: just rpm "$RUNNER_TEMP/power-applet-rpm"
