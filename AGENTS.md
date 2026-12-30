@@ -16,6 +16,10 @@ existing panel configurations.
    tag, and COPR submission. Confirm the target chroot before reporting that an
    RPM is available.
 
+Markdown-only PRs use a lightweight diff check for auto-merge. Skip local build
+and test commands for these PRs. Markdown-only pushes to main skip Release
+Please and COPR.
+
 Keep the source RPM self-contained and the binary RPM build offline. Release
 automation uses `RELEASE_PLEASE_TOKEN`; the shared session COPR uses
 `COPR_CONFIG`.
